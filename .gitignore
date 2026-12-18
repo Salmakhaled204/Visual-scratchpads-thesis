@@ -1,0 +1,40 @@
+# Model weights
+models/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.bin
+*.gguf
+*.onnx
+
+# Datasets and images (results and data live on Google Drive)
+data/
+datasets/
+external/
+*.jpg
+*.jpeg
+*.png
+*.zip
+*.tar
+*.tar.gz
+
+# Results
+results/
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+*token*.json
+*secret*
+credentials*.json
+service_account*.json
+
+# Python / editor
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.claude/

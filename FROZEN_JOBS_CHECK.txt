@@ -1,0 +1,59 @@
+count_ours: source M4 (#60) | kept lines 1-81 of 119 | changed lines: 3 | removed lines: 38
+    line 16: K.load_model("7B"); print("PASS 7B loaded")
+        -> K.load_model(FT_SIZE); print(f"PASS {FT_SIZE} loaded")
+    line 18: items = [i for i in json.load(open(K.DATA / "manifest.json"))["items"] if i["dataset"] == "fsc147_count" and i["split"] == "dev"]
+        -> items = FT_ITEMS["counting"]
+    line 20: OUT = K.RESULTS / "m4_count_7b"; OUT.mkdir(parents=True, exist_ok=True); F = OUT / "records.jsonl"
+        -> OUT = FT_OUT / "count_ours"; OUT.mkdir(parents=True, exist_ok=True); F = OUT / "records.jsonl"
+spatial_collect_7b: source K1 (#47) | kept lines 1-178 of 183 | changed lines: 3 | removed lines: 5
+    line 19: K.load_model("7B"); print("PASS 7B loaded")
+        -> K.load_model(FT_SIZE); print(f"PASS {FT_SIZE} loaded")
+    line 20: items = json.load(open(K.DATA / "extra_dev_manifest.json"))["items"]
+        -> items = FT_ITEMS["spatial"]
+    line 21: OUT = K.RESULTS / "k1_spatial_7b"; OUT.mkdir(parents=True, exist_ok=True); F = OUT / "records.jsonl"
+        -> OUT = FT_OUT / "spatial_collect"; OUT.mkdir(parents=True, exist_ok=True); F = OUT / "records.jsonl"
+spatial_collect_3b: source K1-3B (#51) | kept lines 1-178 of 183 | changed lines: 3 | removed lines: 5
+    line 19: K.load_model("3B"); print("PASS 3B loaded")
+        -> K.load_model(FT_SIZE); print(f"PASS {FT_SIZE} loaded")
+    line 20: items = json.load(open(K.DATA / "extra_dev_manifest.json"))["items"]
+        -> items = FT_ITEMS["spatial"]
+    line 21: OUT = K.RESULTS / "k1_spatial_3b"; OUT.mkdir(parents=True, exist_ok=True); F = OUT / "records.jsonl"
+        -> OUT = FT_OUT / "spatial_collect"; OUT.mkdir(parents=True, exist_ok=True); F = OUT / "records.jsonl"
+spatial_cot: source X6 (#90) | kept lines 1-33 of 60 | changed lines: 4 | removed lines: 27
+    line 8: SIZE = "3B"          # run with "3B", then a fresh runtime with "7B"
+        -> SIZE = FT_SIZE
+    line 17: K.load_model(SIZE); print(f"PASS {SIZE} loaded")
+        -> K.load_model(FT_SIZE); print(f"PASS {FT_SIZE} loaded")
+    line 18: items = json.load(open(K.DATA / "extra_dev_manifest.json"))["items"]
+        -> items = FT_ITEMS["spatial"]
+    line 19: OUT = K.RESULTS / f"x6_cot_spatial_{SIZE.lower()}"; OUT.mkdir(parents=True, exist_ok=True); F = OUT / "records.jsonl"
+        -> OUT = FT_OUT / "spatial_cot"; OUT.mkdir(parents=True, exist_ok=True); F = OUT / "records.jsonl"
+count_samples: source X3 (#87) | kept lines 1-51 of 81 | changed lines: 4 | removed lines: 30
+    line 11: SIZE = "3B"          # run once with "3B", then a fresh runtime with "7B"
+        -> SIZE = FT_SIZE
+    line 21: K.load_model(SIZE); print(f"PASS {SIZE} loaded")
+        -> K.load_model(FT_SIZE); print(f"PASS {FT_SIZE} loaded")
+    line 22: items = [i for i in json.load(open(K.DATA / "manifest.json"))["items"] if i["dataset"] == "fsc147_count" and i["split"] == "dev"]
+        -> items = FT_ITEMS["counting"]
+    line 23: OUT = K.RESULTS / f"x3_samevote_{SIZE.lower()}"; OUT.mkdir(parents=True, exist_ok=True); F = OUT / "records.jsonl"
+        -> OUT = FT_OUT / "count_samples"; OUT.mkdir(parents=True, exist_ok=True); F = OUT / "records.jsonl"
+detector: source X4 (#94) | kept lines 1-40 of 59 | changed lines: 2 | removed lines: 19
+    line 22: items = [i for i in json.load(open(K.DATA / "manifest.json"))["items"] if i["dataset"] == "fsc147_count" and i["split"] == "dev"]
+        -> items = FT_ITEMS["counting"]
+    line 23: OUT = K.RESULTS / "x4_detector_only"; OUT.mkdir(parents=True, exist_ok=True); F = OUT / "records.jsonl"
+        -> OUT = FT_OUT / "detector"; OUT.mkdir(parents=True, exist_ok=True); F = OUT / "records.jsonl"
+spatial_decide_7b: source K2 (#48) | kept lines 1-168 of 201 | changed lines: 2 | removed lines: 33
+    line 19: items = {i["id"]: i for i in json.load(open(K.DATA / "extra_dev_manifest.json"))["items"]}
+        -> items = {i["id"]: i for i in FT_ITEMS["spatial"]}
+    line 20: recs = {d["id"]: d for d in map(json.loads, open(K.RESULTS / "k1_spatial_7b" / "records.jsonl"))}
+        -> recs = {d["id"]: d for d in map(json.loads, open(FT_OUT / "spatial_collect" / "records.jsonl"))}
+spatial_decide_3b: source K2-3B (#52) | kept lines 1-166 of 200 | changed lines: 2 | removed lines: 34
+    line 21: items = {i["id"]: i for i in json.load(open(K.DATA / "extra_dev_manifest.json"))["items"]}
+        -> items = {i["id"]: i for i in FT_ITEMS["spatial"]}
+    line 22: recs = {d["id"]: d for d in map(json.loads, open(K.RESULTS / "k1_spatial_3b" / "records.jsonl"))}
+        -> recs = {d["id"]: d for d in map(json.loads, open(FT_OUT / "spatial_collect" / "records.jsonl"))}
+countgd: source CG1 | changed lines: 2
+    items = [i for i in json.load(open(K.DATA / "manifest.json"))["items"] if i["dataset"] == "fsc147_count" and i["split"] == "dev"]
+        -> items = FT_ITEMS["counting_original"]   # CountGD: original 725 only (it trained on FSC-147 train)
+    OUT = K.RESULTS / "cg1_countgd_dev"; OUT.mkdir(parents=True, exist_ok=True); F = OUT / "records.jsonl"
+        -> OUT = FT_OUT / "countgd"; OUT.mkdir(parents=True, exist_ok=True); F = OUT / "records.jsonl"

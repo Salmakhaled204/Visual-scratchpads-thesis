@@ -1,6 +1,6 @@
 """Check organized notebook copies and the added D2/X11 source cells."""
 import glob, hashlib, json, pathlib, re, sys
-from collections import Counter
+from collections import Counter, defaultdict
 
 
 def fingerprint(cell):
@@ -15,9 +15,12 @@ original_mark = re.compile(r"^Original cell #(\d+) in VISER\.ipynb$")
 file_mark = re.compile(r"^Added file: ([A-Za-z0-9_.-]+)")
 added_files = ("D2_extend_counting_test.py", "X11_dots_plus_finder.py")
 seen, added_seen, problems, found_fp = Counter(), Counter(), [], []
+source_locations = defaultdict(list)
 
+print("Code cells per notebook (including standalone sources)")
 for path in sorted(glob.glob("notebooks/*.ipynb")):
     cells = json.load(open(path, encoding="utf-8"))["cells"]
+    print(f"  {pathlib.Path(path).name}: {sum(c['cell_type'] == 'code' for c in cells)}")
     k = 0
     while k < len(cells):
         c = cells[k]
@@ -34,6 +37,11 @@ for path in sorted(glob.glob("notebooks/*.ipynb")):
         copied = cells[k + 1]
         if copied["cell_type"] != "code":
             problems.append(f"{path}: marker at cell {k} is not followed by a code cell")
+        else:
+            # Group matching scripts for display only. Validation below stays exact.
+            source = "".join(copied["source"]).rstrip("\n")
+            label = f"#{original.group(1)}" if original else added.group(1)
+            source_locations[source].append(label)
         if original:
             i = int(original.group(1))
             fp = fingerprint(copied)
@@ -59,27 +67,30 @@ for path in sorted(glob.glob("notebooks/*.ipynb")):
         k += 2
 
 missing_original = [i for i in range(len(orig)) if seen[i] == 0]
-duplicate_original = [i for i, count in seen.items() if count > 1 or i >= len(orig)]
+duplicate_original = [i for i, count in seen.items() if count > 1]
 missing_added = [name for name in added_files if added_seen[name] == 0]
 duplicate_added = [name for name in added_files if added_seen[name] > 1]
 multiset_ok = Counter(found_fp) == Counter(ofp)
-found_count = sum(seen[i] > 0 for i in range(len(orig))) + sum(added_seen[name] > 0 for name in added_files)
-total = len(orig) + len(added_files)
-extras = [f"added file: {name}" for name in added_files]
-extras.extend(f"duplicate original cell: #{i}" for i in duplicate_original)
-extras.extend(f"duplicate added file: {name}" for name in duplicate_added)
-print(f"total cells: {total} | found: {found_count} | missing: {len(missing_original) + len(missing_added)}")
-print("extra:", extras)
-print(f"original-cell fingerprints identical: {multiset_ok} | other problems: {len(problems)}")
+print(f"VISER.ipynb: {len(orig) - len(missing_original)}/{len(orig)} found | missing: {len(missing_original)} | duplicate markers: {len(duplicate_original)}")
+print(f"Standalone sources: {len(added_files) - len(missing_added)}/{len(added_files)} found | missing: {len(missing_added)} | duplicate markers: {len(duplicate_added)}")
 if missing_original: print("MISSING ORIGINAL CELLS:", missing_original)
+if duplicate_original: print("DUPLICATE ORIGINAL CELLS:", duplicate_original)
 if missing_added: print("MISSING ADDED FILES:", missing_added)
-for problem in problems: print("PROBLEM:", problem)
+if duplicate_added: print("DUPLICATE ADDED FILES:", duplicate_added)
+print("Repeated code (ignoring final newlines, zero-based VISER indices)")
+for source, labels in source_locations.items():
+    if len(labels) > 1:
+        title = next((line.strip("# ").split()[0] for line in source.splitlines()
+                      if re.match(r"^# [A-Za-z0-9]", line)), "Untitled")
+        print(f"  {title}: {', '.join(labels)}")
 
 # P1b is not duplicated as a separate file cell: its exact source is original master cell #103.
 p1b = pathlib.Path("P1b_lvlmcount_7b_two_step.py")
-if p1b.exists() and "".join(orig[103].get("source", [])) .rstrip("\n") == p1b.read_text(encoding="utf-8").rstrip("\n"):
+if len(orig) > 103 and p1b.exists() and "".join(orig[103].get("source", [])).rstrip("\n") == p1b.read_text(encoding="utf-8").rstrip("\n"):
     print("P1b source represented by original cell #103: PASS")
 else:
     problems.append("P1b source is not represented by original cell #103")
 
+print(f"Original source and output fingerprints identical: {multiset_ok} | other problems: {len(problems)}")
+for problem in problems: print("PROBLEM:", problem)
 sys.exit(0 if not (missing_original or duplicate_original or missing_added or duplicate_added or problems) and multiset_ok else 1)

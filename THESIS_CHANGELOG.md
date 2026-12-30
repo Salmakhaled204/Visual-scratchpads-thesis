@@ -2,6 +2,19 @@
 
 Each entry lists what changed in the thesis and which experiment it comes from. Pending items are marked **[ ]** placeholders in the PDF.
 
+## Notebook organisation and final evaluation
+
+- 30 Dec 2026 — Moved K0 to notebook 99 with its saved output.
+- 30 Dec 2026 — Moved R0 to notebook 02 with its saved output.
+- 30 Dec 2026 — Moved development cells CG0 and CG1 to notebook 07 and kept all three CountGD versions.
+- 30 Dec 2026 — Recorded that the locked V* questions were not evaluated in Session 6.
+- 30 Dec 2026 — Added N0 before TEST-SCORE and updated the Session 7 run order.
+- 30 Dec 2026 — Added TEST-OUTLIERS with its saved Colab output for direct counting answers above 40.
+- 30 Dec 2026 — Added the standalone `R1_examiner_checks.py` script.
+- 30 Dec 2026 — Added CPU-only Session 8 with N0 and the full R1 examiner checks.
+- 30 Dec 2026 — Extended `tools/check_split.py` to report notebook counts, missing cells, duplicate markers and repeated code.
+- 30 Dec 2026 — Updated the README notebook map and final evaluation run order through Session 8.
+
 ## 13 Dec 2026: from X1, X1b, X2 and X8 (7B)
 
 **Chapter 2 (background.tex)**

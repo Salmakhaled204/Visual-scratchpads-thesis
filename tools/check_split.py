@@ -1,4 +1,4 @@
-"""Check organized notebook copies and the added D2/X11 source cells."""
+"""Check organized notebook copies and the added D2/X11 source cells (kept in cells/). Run from the repo root."""
 import glob, hashlib, json, pathlib, re, sys
 from collections import Counter, defaultdict
 
@@ -54,7 +54,7 @@ for path in sorted(glob.glob("notebooks/*.ipynb")):
         else:
             name = added.group(1)
             added_seen[name] += 1
-            source_path = pathlib.Path(name)
+            source_path = pathlib.Path("cells") / name
             if name not in added_files:
                 problems.append(f"{path}: unexpected added-file marker {name}")
             elif not source_path.exists():
@@ -85,7 +85,7 @@ for source, labels in source_locations.items():
         print(f"  {title}: {', '.join(labels)}")
 
 # P1b is not duplicated as a separate file cell: its exact source is original master cell #103.
-p1b = pathlib.Path("P1b_lvlmcount_7b_two_step.py")
+p1b = pathlib.Path("cells") / "P1b_lvlmcount_7b_two_step.py"
 if len(orig) > 103 and p1b.exists() and "".join(orig[103].get("source", [])).rstrip("\n") == p1b.read_text(encoding="utf-8").rstrip("\n"):
     print("P1b source represented by original cell #103: PASS")
 else:

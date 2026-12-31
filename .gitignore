@@ -15,12 +15,17 @@ external/
 *.jpg
 *.jpeg
 *.png
+!figures/*.jpg
+!figures/*.png
 *.zip
 *.tar
 *.tar.gz
 
-# Results
-results/
+# Results: raw records stay on Google Drive; only the two short score files are committed
+results/*
+!results/README.md
+!results/SCORES.txt
+!results/EXAMINER_CHECKS.txt
 
 # Secrets
 .env

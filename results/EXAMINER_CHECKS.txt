@@ -1,0 +1,101 @@
+
+=== A. COUNTING 3B, all 1,725 locked test photos ===
+  frozen method (check: 3B 32.4 / 7B 34.4)     exact  32.4% | ±1  53.2% | MAE  3.02 | bias -1.47 | vs frozen +0/-0 p=1.000
+  without the self-check (pointing only)       exact  32.9% | ±1  54.0% | MAE  2.97 | bias -1.64 | vs frozen +20/-11 p=0.150
+  without the merge                            exact  31.8% | ±1  51.7% | MAE  3.06 | bias -1.37 | vs frozen +24/-35 p=0.193
+  without the safety rule                      exact  32.4% | ±1  53.2% | MAE  3.02 | bias -1.47 | vs frozen +0/-0 p=1.000
+  without the cap                              exact  33.0% | ±1  54.3% | MAE  2.89 | bias -0.93 | vs frozen +12/-1 p=0.003
+  NO DOTS: larger of (finder count, direct answer) exact  23.1% | ±1  52.1% | MAE  3.16 | bias -1.94 | vs frozen +113/-273 p=0.000
+  without the finder vs direct+2 (shift)                       +292/-253  p=0.103
+  frozen vs larger of (finder, direct) [no dots]               +273/-113  p=0.000
+  final count LOWER than the direct answer: 0/1725 | cap returned the direct answer: 92/1725
+  photos where the direct answer OVERcounts: 87 | frozen exact there: 0.0% | direct exact there: 0.0%
+  with self-check : mean dots+fill 11.03 | cap triggers 92
+  pointing only   : mean dots+fill 10.54 | cap triggers 72
+  true counts in the test: min 7, max 20
+  run-time field not found; record keys: ['direct', 'id', 'rounds', 'viser']
+
+=== A. COUNTING 7B, all 1,725 locked test photos ===
+  frozen method (check: 3B 32.4 / 7B 34.4)     exact  34.4% | ±1  60.8% | MAE  6.79 | bias +4.50 | vs frozen +0/-0 p=1.000
+  without the self-check (pointing only)       exact  34.6% | ±1  60.9% | MAE  6.77 | bias +4.45 | vs frozen +6/-4 p=0.754
+  without the merge                            exact  34.7% | ±1  60.9% | MAE  6.79 | bias +4.52 | vs frozen +19/-15 p=0.608
+  without the safety rule                      exact  34.4% | ±1  60.8% | MAE  6.79 | bias +4.50 | vs frozen +0/-0 p=1.000
+  without the cap                              exact  35.0% | ±1  61.0% | MAE  7.04 | bias +5.18 | vs frozen +10/-1 p=0.012
+  NO DOTS: larger of (finder count, direct answer) exact  29.6% | ±1  62.8% | MAE  6.70 | bias +4.13 | vs frozen +115/-198 p=0.000
+  without the finder vs direct+0 (shift)                       +93/-23  p=0.000
+  frozen vs larger of (finder, direct) [no dots]               +198/-115  p=0.000
+  final count LOWER than the direct answer: 0/1725 | cap returned the direct answer: 66/1725
+  photos where the direct answer OVERcounts: 367 | frozen exact there: 0.0% | direct exact there: 0.0%
+  with self-check : mean dots+fill 11.53 | cap triggers 66
+  pointing only   : mean dots+fill 11.20 | cap triggers 62
+  true counts in the test: min 7, max 20
+  run-time field not found; record keys: ['direct', 'id', 'rounds', 'viser']
+
+=== B. SPATIAL 3B, 674 locked test questions ===
+  row keys: ['dec', 'direct', 'frame', 'group', 'gt', 'id', 'ours', 'rule', 'type', 'viser']
+  other-perspective questions: 160 | with only two options: 81
+   on the two-option ones: direct 33.3% | REVERSED direct 66.7% | proposed 67.9%
+   example option format: [{'letter': 'A', 'text': 'yes'}, {'letter': 'B', 'text': 'no'}] | direct: B | gt: A
+  accuracy by rule (all 674):
+   camera grid                        n=177 | proposed  74.6 | direct  58.8
+   camera yes/no grid                 n=116 | proposed  94.8 | direct  89.7
+   yes/no other relation (AI)         n= 64 | proposed  62.5 | direct  62.5
+   person yes/no (A)                  n= 48 | proposed  45.8 | direct  54.2
+   person direction (A)               n= 44 | proposed  27.3 | direct  31.8
+   camera depth                       n= 39 | proposed  43.6 | direct  43.6
+   person yes/no (C)                  n= 39 | proposed  89.7 | direct  15.4
+   grid unsure (AI)                   n= 35 | proposed  57.1 | direct  57.1
+   overlap (AI)                       n= 32 | proposed  78.1 | direct  78.1
+   person direction (C)               n= 31 | proposed  64.5 | direct  25.8
+   depth unsure (AI)                  n= 15 | proposed  46.7 | direct  46.7
+   other kind (AI)                    n= 14 | proposed  78.6 | direct  78.6
+   too close (AI)                     n=  7 | proposed  71.4 | direct  71.4
+   person: other kind (AI)            n=  6 | proposed  50.0 | direct  50.0
+   person yes/no (R)                  n=  4 | proposed 100.0 | direct 100.0
+   no boxes (AI)                      n=  2 | proposed  50.0 | direct  50.0
+   person yes/no (L)                  n=  1 | proposed 100.0 | direct   0.0
+  TEST ABLATION without the grids (camera grid + yes/no grid)   63.9%  (frozen 69.0%)
+  TEST ABLATION without the camera-frame closer rule            69.0%  (frozen 69.0%)
+  TEST ABLATION without the facing table (all person rules)     63.6%  (frozen 69.0%)
+
+=== B. SPATIAL 7B, 674 locked test questions ===
+  other-perspective questions: 160 | with only two options: 81
+   on the two-option ones: direct 28.4% | REVERSED direct 71.6% | proposed 79.0%
+   example option format: [{'letter': 'A', 'text': 'yes'}, {'letter': 'B', 'text': 'no'}] | direct: B | gt: A
+  accuracy by rule (all 674):
+   camera grid                        n=177 | proposed  78.0 | direct  63.3
+   camera yes/no grid                 n=119 | proposed  94.1 | direct  89.9
+   yes/no other relation (AI)         n= 64 | proposed  70.3 | direct  70.3
+   camera depth                       n= 38 | proposed  55.3 | direct  63.2
+   grid unsure (AI)                   n= 35 | proposed  54.3 | direct  54.3
+   person yes/no (C)                  n= 31 | proposed 100.0 | direct   6.5
+   overlap (AI)                       n= 30 | proposed  83.3 | direct  83.3
+   person direction (C)               n= 27 | proposed  51.9 | direct  14.8
+   other kind (AI)                    n= 22 | proposed  68.2 | direct  68.2
+   person yes/no (A)                  n= 22 | proposed  59.1 | direct  54.5
+   person direction (A)               n= 21 | proposed  38.1 | direct  47.6
+   person yes/no (L)                  n= 20 | proposed  65.0 | direct  45.0
+   person yes/no (R)                  n= 19 | proposed  78.9 | direct  47.4
+   person direction (L)               n= 15 | proposed  40.0 | direct  26.7
+   person direction (R)               n= 14 | proposed  64.3 | direct  57.1
+   no boxes (AI)                      n=  8 | proposed  75.0 | direct  75.0
+   too close (AI)                     n=  6 | proposed  50.0 | direct  50.0
+   person: other kind (AI)            n=  3 | proposed  66.7 | direct  66.7
+   depth unsure (AI)                  n=  3 | proposed 100.0 | direct 100.0
+  TEST ABLATION without the grids (camera grid + yes/no grid)   69.3%  (frozen 73.9%)
+  TEST ABLATION without the camera-frame closer rule            74.3%  (frozen 73.9%)
+  TEST ABLATION without the facing table (all person rules)     66.3%  (frozen 73.9%)
+
+=== C. Overlap of earlier runs with the locked test set (files outside final_test) ===
+  none found
+  oldest file inside final_test/: 2026-12-19 12:52
+  final_test_manifest.json last written: 2026-11-30 21:08
+  final_test_ext_manifest.json last written: 2026-12-18 21:11
+
+=== D. Development set, finder fill at t = 0.35 exactly ===
+  3B fill t=0.30: exact  34.2%
+  3B fill t=0.35: exact  35.8%
+  3B fill t=0.40: exact  33.3%
+  7B fill t=0.30: exact  32.5%
+  7B fill t=0.35: exact  32.5%
+  7B fill t=0.40: exact  32.5%
